@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="皮卡丘的图书馆：精选育儿书单、绘本推荐与亲子阅读指南。">
+  <title>皮卡丘的图书馆</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" data-view-link="home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>皮卡丘的图书馆</span>
+    </a>
+    <nav class="primary-nav" aria-label="主要导航">
+      <button class="nav-link active" data-view="home" type="button">首页</button>
+      <button class="nav-link" data-view="ranks" type="button">精选榜单</button>
+      <button class="nav-link" data-view="catalog" type="button">全部书籍</button>
+      <button class="nav-link" data-view="guide" type="button">阅读指南</button>
+    </nav>
+    <button class="header-search-button" id="header-search-button" type="button" aria-label="打开搜索">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="view active" id="view-home" data-page="home">
+      <div class="hero">
+        <div class="hero-wash" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">PIKACHU'S LIBRARY · 亲子阅读</p>
+          <h1>让每一次翻页，<br><em>都更接近孩子。</em></h1>
+          <p class="hero-intro">从育儿之道、实用百科到经典绘本，149 本亲自筛选的书，帮你在孩子成长的每一个阶段找到恰好的陪伴。</p>
+          <form class="search-form" id="hero-search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <label class="sr-only" for="hero-search">搜索书名、作者或主题</label>
+            <input id="hero-search" type="search" placeholder="搜索书名、作者或主题">
+            <button type="submit">开始寻找</button>
+          </form>
+        </div>
+        <div class="hero-books" id="hero-books" aria-label="精选书籍封面"></div>
+        <div class="hero-stats" aria-label="图书馆数据">
+          <div><strong id="stat-books">149</strong><span>本精选书籍</span></div>
+          <div><strong id="stat-topics">222</strong><span>个阅读主题</span></div>
+          <div><strong id="stat-authors">104</strong><span>位创作者</span></div>
+        </div>
+      </div>
+
+      <section class="section categories-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">START WITH A QUESTION</p>
+            <h2>今天，想为孩子找什么？</h2>
+          </div>
+          <button class="text-link" data-open-view="catalog" type="button">浏览全部 149 本 <span>→</span></button>
+        </div>
+        <div class="intent-grid" id="intent-grid"></div>
+      </section>
+
+      <section class="section featured-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EDITOR'S SELECTION</p>
+            <h2>皮卡丘最爱</h2>
+          </div>
+          <button class="text-link" data-open-view="ranks" type="button">查看全部榜单 <span>→</span></button>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="philosophy">
+        <p class="eyebrow">HOW WE CHOOSE</p>
+        <p class="philosophy-quote">“不盲目买，先借后买；不追求教育意义，先让孩子感受阅读的快乐。”</p>
+        <button class="pill-button" data-open-view="guide" type="button">阅读完整选书指南</button>
+      </section>
+    </section>
+
+    <section class="view" id="view-ranks" data-page="ranks">
+      <div class="page-hero">
+        <p class="eyebrow">CURATED COLLECTIONS</p>
+        <h1>精选榜单</h1>
+        <p>按年龄、主题与真实评分，重新整理值得优先翻开的书。</p>
+      </div>
+      <div class="rank-tabs" id="rank-tabs" role="tablist"></div>
+      <div class="rank-layout">
+        <div class="rank-intro" id="rank-intro"></div>
+        <div class="rank-books" id="rank-books"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-catalog" data-page="catalog">
+      <div class="catalog-header">
+        <div>
+          <p class="eyebrow">THE COMPLETE SHELF</p>
+          <h1>全部书籍</h1>
+        </div>
+        <form class="catalog-search" id="catalog-search-form" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <label class="sr-only" for="catalog-search">搜索全部书籍</label>
+          <input id="catalog-search" type="search" placeholder="搜索书名、作者、关键词">
+        </form>
+      </div>
+      <div class="catalog-shell">
+        <aside class="filters" id="filters">
+          <div class="filters-top">
+            <span>筛选</span>
+            <button id="reset-filters" type="button">全部重置</button>
+          </div>
+          <div class="filter-group">
+            <p>分类</p>
+            <div class="filter-options" id="category-filters"></div>
+          </div>
+          <div class="filter-group">
+            <p>适读年龄</p>
+            <div class="filter-options" id="age-filters"></div>
+          </div>
+          <div class="filter-group">
+            <p>热门主题</p>
+            <div class="filter-options" id="topic-filters"></div>
+          </div>
+          <div class="filter-group">
+            <p>作者</p>
+            <div class="filter-options" id="author-filters"></div>
+          </div>
+        </aside>
+        <div class="catalog-content">
+          <div class="catalog-toolbar">
+            <p>找到 <strong id="result-count">149</strong> 本</p>
+            <div class="sort-control" aria-label="排序方式">
+              <button class="active" data-sort="rating" type="button">评分</button>
+              <button data-sort="raters" type="button">热度</button>
+              <button data-sort="newest" type="button">最近收录</button>
+            </div>
+            <button class="mobile-filter-button" id="mobile-filter-button" type="button">筛选</button>
+          </div>
+          <div class="active-filters" id="active-filters"></div>
+          <div class="book-grid" id="book-grid"></div>
+          <button class="load-more" id="load-more" type="button">继续浏览</button>
+          <div class="empty-state" id="empty-state" hidden>
+            <span>没有找到匹配的书</span>
+            <button type="button" data-reset-catalog>清除筛选</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-guide" data-page="guide">
+      <div class="guide-hero">
+        <p class="eyebrow">A GUIDE TO READING TOGETHER</p>
+        <h1>关于绘本，<br><em>看这个就够了。</em></h1>
+        <p>这不是一份标准答案，而是一家人在真实阅读中慢慢摸索出的选择、购买与共读方法。</p>
+      </div>
+      <section class="guide-intro">
+        <p class="guide-number">01</p>
+        <div>
+          <h2>书单如何整理</h2>
+          <p>在育儿过程中看了不少书，也发现育儿类内容良莠不齐。这份书单收录的是自己读过、实践过，并认为值得收藏和分享的内容。</p>
+          <p>“育儿之道”和“育儿之术”按个人推荐顺序排列；绘本不分先后，可结合豆瓣评分、微信读书评价和孩子的兴趣来判断。</p>
+        </div>
+      </section>
+      <section class="guide-categories" id="guide-categories"></section>
+      <section class="guide-columns">
+        <article>
+          <p class="guide-number">02</p>
+          <h2>绘本怎么选</h2>
+          <h3>从兴趣，而不是任务出发</h3>
+          <p>孩子好奇什么，就先借一批相关主题，让她自由翻阅。喜欢车、动物、恐龙还是公主？从兴趣出发更容易形成阅读习惯。</p>
+          <h3>顺着喜欢的作者继续找</h3>
+          <p>同一作者的画风与叙事方式通常相近，孩子会更容易接受。权威奖项和真实评分可以参考，但不必代替孩子的选择。</p>
+        </article>
+        <article>
+          <p class="guide-number">03</p>
+          <h2>绘本怎么买</h2>
+          <h3>先借后买</h3>
+          <p>先看看附近的公共图书馆或社区借阅服务。真正反复想读、愿意一直留在身边的书，再买回家。</p>
+          <h3>把预算留给长期喜欢</h3>
+          <p>京东自营、当当适合购买新书，多抓鱼和闲鱼适合寻找二手好书。618、双 11、世界读书日通常是补充书架的好时机。</p>
+        </article>
+        <article>
+          <p class="guide-number">04</p>
+          <h2>绘本怎么读</h2>
+          <h3>重要的是读，不是怎么读</h3>
+          <p>坚持亲子共读比纠结技巧更重要。不必每本书都提炼“教育意义”，让孩子先感受阅读本身的快乐。</p>
+          <h3>同一本书，不同年龄不同读法</h3>
+          <ul>
+            <li><b>0–1 岁</b>：指认画面、模仿声音。</li>
+            <li><b>1–2 岁</b>：简化故事、重复关键词。</li>
+            <li><b>2–3 岁</b>：提问互动、邀请孩子讲述。</li>
+            <li><b>3 岁以上</b>：完整阅读、讨论与延伸思考。</li>
+          </ul>
+        </article>
+      </section>
+      <div class="guide-note">孩子喜欢反复阅读同一本书很正常。每一次重读，都可能发现新的细节。跟着孩子的节奏来。</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>皮卡丘的图书馆</span>
+    <p>内容来自公开网络分享与家庭阅读实践，仅作选书参考。</p>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <button class="active" data-view="home" type="button">首页</button>
+    <button data-view="ranks" type="button">榜单</button>
+    <button data-view="catalog" type="button">书架</button>
+    <button data-view="guide" type="button">指南</button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="book-detail" id="book-detail" aria-hidden="true" aria-labelledby="detail-title">
+    <button class="close-button" id="detail-close" type="button" aria-label="关闭书籍详情">×</button>
+    <div id="detail-content"></div>
+  </aside>
+
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <button class="close-button" id="search-close" type="button" aria-label="关闭搜索">×</button>
+    <form id="overlay-search-form">
+      <label for="overlay-search">想找哪一本书？</label>
+      <input id="overlay-search" type="search" placeholder="书名、作者、主题……" autocomplete="off">
+      <p>按 Enter 搜索全部 149 本书</p>
+    </form>
+  </div>
+
+  <script src="./assets/books-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
